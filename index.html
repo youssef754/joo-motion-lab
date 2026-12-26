@@ -149,10 +149,11 @@
         <span>Joo Motion Lab</span>
       </a>
 
-      <nav class="hidden md:flex items-center gap-7" aria-label="Primary">
+      <nav class="hidden md:flex items-center gap-6" aria-label="Primary">
         <a href="#styles" class="text-sm font-medium text-inkSecondary hover:text-inkPrimary transition-colors whitespace-nowrap">Styles</a>
         <a href="#premium" class="text-sm font-medium text-inkSecondary hover:text-inkPrimary transition-colors whitespace-nowrap">Premium</a>
         <a href="#arabic" class="text-sm font-medium text-inkSecondary hover:text-inkPrimary transition-colors whitespace-nowrap">Arabic 2D</a>
+        <a href="#stories" class="text-sm font-medium text-inkSecondary hover:text-inkPrimary transition-colors whitespace-nowrap">Stories</a>
         <a href="#reels" class="text-sm font-medium text-inkSecondary hover:text-inkPrimary transition-colors whitespace-nowrap">Reels</a>
         <a href="#estimate" class="text-sm font-medium text-inkSecondary hover:text-inkPrimary transition-colors whitespace-nowrap">Scope Builder</a>
       </nav>
@@ -218,13 +219,30 @@
             <video
               id="heroVideo"
               class="w-full h-full object-cover block"
+              autoplay
+              muted
+              loop
               controls
               playsinline
-              preload="metadata"
+              preload="auto"
               poster="assets/poster-hero-showreel.jpg"
             >
               <source src="videos/hero-showreel.mp4" type="video/mp4" />
             </video>
+            <button
+              type="button"
+              id="heroMuteBtn"
+              aria-label="Unmute hero showreel"
+              aria-pressed="true"
+              class="absolute top-3.5 right-3.5 z-20 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold bg-obsidian/85 hover:bg-obsidian text-inkPrimary border border-champagne/80 backdrop-blur-md shadow-depth transition-all whitespace-nowrap cursor-pointer"
+            >
+              <svg id="heroMuteIcon" class="w-3.5 h-3.5 text-champagne shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <line x1="23" y1="9" x2="17" y2="15"></line>
+                <line x1="17" y1="9" x2="23" y2="15"></line>
+              </svg>
+              <span id="heroMuteLabel">Tap for Sound</span>
+            </button>
           </div>
         </div>
       </div>
@@ -418,8 +436,8 @@
             Latest Arabic 2D motion builds.
           </h2>
           <p class="text-inkSecondary max-w-[400px] text-[0.98rem]">
-            Fresh RTL motion prototypes across isometric architecture, editorial factory storytelling, and AI studio walkthroughs.
-            <span class="block text-xs text-inkMuted mt-1">Voiceover masters currently undergoing final polish.</span>
+            Fresh RTL motion builds across isometric architecture, editorial factory storytelling, and AI studio walkthroughs.
+            <span class="block text-xs text-inkMuted mt-1">Mastered with Standard Arabic (فصحى) voiceover &amp; crisp tactile Foley.</span>
           </p>
         </div>
 
@@ -432,15 +450,15 @@
                 controls
                 playsinline
                 preload="none"
-                poster="assets/poster-ar-iso-ai.jpg"
+                poster="assets/poster-ar-iso-ai.jpg?v=3"
               >
-                <source src="videos/ar-iso-ai.mp4" type="video/mp4" />
+                <source src="videos/ar-iso-ai.mp4?v=3" type="video/mp4" />
               </video>
             </div>
             <div class="px-1">
               <div class="flex items-center justify-between gap-2 mb-1">
                 <h3 class="text-sm sm:text-base font-semibold">Isometric AI Prompt</h3>
-                <span class="text-[11px] text-inkMuted whitespace-nowrap">AR · VO WIP</span>
+                <span class="text-[11px] text-inkSecondary whitespace-nowrap">AR · Final VO</span>
               </div>
               <p class="text-xs text-inkSecondary">2.5D architectural explainer breaking down how prompts become structured results.</p>
             </div>
@@ -454,15 +472,15 @@
                 controls
                 playsinline
                 preload="none"
-                poster="assets/poster-ar-assembly.jpg"
+                poster="assets/poster-ar-assembly.jpg?v=3"
               >
-                <source src="videos/ar-assembly.mp4" type="video/mp4" />
+                <source src="videos/ar-assembly.mp4?v=3" type="video/mp4" />
               </video>
             </div>
             <div class="px-1">
               <div class="flex items-center justify-between gap-2 mb-1">
                 <h3 class="text-sm sm:text-base font-semibold">Payment Factory Flow</h3>
-                <span class="text-[11px] text-inkMuted whitespace-nowrap">AR · VO WIP</span>
+                <span class="text-[11px] text-inkSecondary whitespace-nowrap">AR · Final VO</span>
               </div>
               <p class="text-xs text-inkSecondary">Editorial illustrated conveyor visualizing fintech security &amp; routing step by step.</p>
             </div>
@@ -476,15 +494,15 @@
                 controls
                 playsinline
                 preload="none"
-                poster="assets/poster-ar-screencast.jpg"
+                poster="assets/poster-ar-screencast.jpg?v=3"
               >
-                <source src="videos/ar-screencast.mp4" type="video/mp4" />
+                <source src="videos/ar-screencast.mp4?v=3" type="video/mp4" />
               </video>
             </div>
             <div class="px-1">
               <div class="flex items-center justify-between gap-2 mb-1">
                 <h3 class="text-sm sm:text-base font-semibold">AI Studio Screencast</h3>
-                <span class="text-[11px] text-inkMuted whitespace-nowrap">AR · VO WIP</span>
+                <span class="text-[11px] text-inkSecondary whitespace-nowrap">AR · Final VO</span>
               </div>
               <p class="text-xs text-inkSecondary">Clean light-mode SaaS &amp; product walkthrough designed for Arabic onboarding.</p>
             </div>
@@ -493,8 +511,68 @@
       </div>
     </section>
 
-    <!-- SECTION 5: VERTICAL REELS (9:16) -->
-    <section id="reels" class="py-24 md:py-28">
+    <!-- SECTION 5: STORY-TYPE VIDEOS (3D PAPER POP-UP BOOKS) -->
+    <section id="stories" class="py-24 md:py-28">
+      <div class="max-w-[1140px] mx-auto px-6">
+        <div class="flex flex-wrap items-end justify-between gap-6 mb-11">
+          <h2 class="text-3xl md:text-[2.65rem] leading-[1.12] tracking-[-0.025em] font-semibold max-w-[560px]">
+            Story-type 3D pop-up films.
+          </h2>
+          <p class="text-inkSecondary max-w-[400px] text-[0.98rem]">
+            Hand-crafted narrative books with smooth page unfolds, eye-level diorama staging, and warm voice + tactile foley.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <article class="bg-slateSurface border border-slateBorder rounded-3xl p-4 sm:p-5 flex flex-col gap-4">
+            <div class="relative aspect-video w-full rounded-2xl overflow-hidden bg-obsidian border border-slateBorder">
+              <video
+                id="storyShade"
+                class="w-full h-full object-cover block"
+                controls
+                playsinline
+                preload="none"
+                poster="assets/poster-story-shade.jpg"
+              >
+                <source src="videos/story-shade.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <div class="px-1">
+              <div class="flex items-center justify-between gap-3 mb-1">
+                <h3 class="text-base font-semibold text-inkPrimary">The Shade He Never Saw</h3>
+                <span class="num text-xs text-inkSecondary whitespace-nowrap">Story · 01:20</span>
+              </div>
+              <p class="text-xs text-inkSecondary">Multi-spread illustrated fable with book-opening intro, Grandma narrator VO &amp; moral payoff.</p>
+            </div>
+          </article>
+
+          <article class="bg-slateSurface border border-slateBorder rounded-3xl p-4 sm:p-5 flex flex-col gap-4">
+            <div class="relative aspect-video w-full rounded-2xl overflow-hidden bg-obsidian border border-slateBorder">
+              <video
+                id="storyEmber"
+                class="w-full h-full object-cover block"
+                controls
+                playsinline
+                preload="none"
+                poster="assets/poster-story-ember.jpg"
+              >
+                <source src="videos/story-ember.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <div class="px-1">
+              <div class="flex items-center justify-between gap-3 mb-1">
+                <h3 class="text-base font-semibold text-inkPrimary">The Ember Crown</h3>
+                <span class="num text-xs text-inkSecondary whitespace-nowrap">Story · 02:03</span>
+              </div>
+              <p class="text-xs text-inkSecondary">3D paper diorama adventure engineered for long-form YouTube watch-time &amp; brand storytelling.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: VERTICAL REELS (9:16) -->
+    <section id="reels" class="border-t border-slateBorder py-24 md:py-28">
       <div class="max-w-[1140px] mx-auto px-6">
         <div class="flex flex-wrap items-end justify-between gap-6 mb-11">
           <h2 class="text-3xl md:text-[2.65rem] leading-[1.12] tracking-[-0.025em] font-semibold max-w-[560px]">
@@ -782,12 +860,45 @@
       });
     });
 
-    // 4. Smart video hygiene: single active playback + auto-pause when scrolled off-screen
+    // 4. Smart video hygiene: hero muted autoplay + floating Unmute button + single active playback + off-screen pause
+    const heroVideo = document.getElementById("heroVideo");
+    const heroMuteBtn = document.getElementById("heroMuteBtn");
+    const heroMuteLabel = document.getElementById("heroMuteLabel");
+    const heroMuteIcon = document.getElementById("heroMuteIcon");
+    let heroAutoPaused = false;
+
+    function syncHeroMuteUI() {
+      if (!heroVideo || !heroMuteBtn) return;
+      const isMuted = heroVideo.muted;
+      heroMuteBtn.setAttribute("aria-pressed", String(isMuted));
+      heroMuteBtn.setAttribute("aria-label", isMuted ? "Unmute hero showreel" : "Mute hero showreel");
+      heroMuteLabel.textContent = isMuted ? "Tap for Sound" : "Sound On";
+      heroMuteIcon.innerHTML = isMuted
+        ? '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line>'
+        : '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>';
+    }
+
+    if (heroVideo && heroMuteBtn) {
+      heroMuteBtn.addEventListener("click", () => {
+        heroVideo.muted = !heroVideo.muted;
+        if (!heroVideo.muted && heroVideo.paused) {
+          heroVideo.play().catch(() => {});
+        }
+        syncHeroMuteUI();
+      });
+      heroVideo.addEventListener("volumechange", syncHeroMuteUI);
+      heroVideo.play().catch(() => {});
+      syncHeroMuteUI();
+    }
+
     const allVideos = Array.from(document.querySelectorAll("video"));
     allVideos.forEach((v) => {
       v.addEventListener("play", () => {
         allVideos.forEach((other) => {
-          if (other !== v && !other.paused) other.pause();
+          if (other !== v && !other.paused) {
+            if (other === heroVideo) heroAutoPaused = true;
+            other.pause();
+          }
         });
       });
     });
@@ -795,7 +906,11 @@
       const io = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
           if (!entry.isIntersecting && !entry.target.paused) {
+            if (entry.target === heroVideo) heroAutoPaused = true;
             entry.target.pause();
+          } else if (entry.isIntersecting && entry.target === heroVideo && heroAutoPaused && heroVideo.muted) {
+            heroAutoPaused = false;
+            heroVideo.play().catch(() => {});
           }
         });
       }, { threshold: 0.15 });
