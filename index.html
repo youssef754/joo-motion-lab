@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="en" data-motion="on" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Joo Motion Lab — 2D &amp; 3D Motion Video Studio</title>
+  <meta name="description" content="Luxury 2D motion graphics, 3D product visuals, and bilingual EN/AR commercial videos engineered to hold attention and convert." />
+
+  <!-- Open Graph / Social Preview Meta Tags -->
+  <meta property="og:title" content="Joo Motion Lab — 2D &amp; 3D Motion Video Studio" />
+  <meta property="og:description" content="Custom 2D &amp; 3D motion videos for brands and creators. Request a tailored project quote." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://youssef754.github.io/joo-motion-lab/assets/og-preview.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://youssef754.github.io/joo-motion-lab/assets/og-preview.jpg" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23090B10'/%3E%3Ccircle cx='16' cy='16' r='6.5' fill='%23E2B857'/%3E%3C/svg%3E" />
+
+  <!-- Typography: Inter + Instrument Serif -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            serif: ['Instrument Serif', 'Georgia', 'serif'],
+          },
+          colors: {
+            obsidian: 'hsl(225, 22%, 4.5%)',
+            slateSurface: 'hsl(225, 19%, 8.5%)',
+            slateElevated: 'hsl(225, 18%, 12%)',
+            slateBorder: 'hsl(225, 16%, 18%)',
+            slateBorderStrong: 'hsl(225, 16%, 26%)',
+            inkPrimary: 'hsl(225, 20%, 96%)',
+            inkSecondary: 'hsl(225, 14%, 68%)',
+            inkMuted: 'hsl(225, 12%, 52%)',
+            champagne: '#E2B857',
+            champagneHover: '#ECC76E',
+            champagneInk: '#120E05',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html, body {
+      background-color: hsl(225, 22%, 4.5%);
+      color: hsl(225, 20%, 96%);
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .num {
+      font-variant-numeric: tabular-nums slashed-zero;
+    }
+
+    :focus-visible {
+      outline: 2px solid #E2B857;
+      outline-offset: 3px;
+      border-radius: 8px;
+    }
+
+    .shadow-gold {
+      box-shadow: 0 14px 36px -10px rgba(226, 184, 87, 0.42);
+    }
+    .shadow-gold:hover {
+      box-shadow: 0 18px 42px -10px rgba(226, 184, 87, 0.56);
+    }
+
+    .shadow-depth {
+      box-shadow: 0 28px 64px -20px hsla(225, 45%, 2%, 0.88);
+    }
+
+    .hero-eased-glow {
+      background: radial-gradient(
+        72% 56% at 50% 6%,
+        hsla(225, 38%, 22%, 0.44) 0%,
+        hsla(225, 32%, 14%, 0.24) 32%,
+        hsla(225, 25%, 8%, 0.09) 62%,
+        hsla(225, 22%, 4.5%, 0) 100%
+      );
+    }
+
+    .tilt-stage {
+      perspective: 1200px;
+    }
+    .tilt-card {
+      transform-style: preserve-3d;
+      transition: transform 280ms var(--ease-smooth);
+    }
+
+    .style-panel {
+      flex: 1 1 0%;
+      transition: flex-grow 420ms var(--ease-smooth), border-color 260ms ease;
+    }
+    .style-panel.is-active {
+      flex: 2.35 1 0%;
+      border-color: hsl(225, 16%, 28%);
+    }
+
+    .hanging-quote {
+      hanging-punctuation: first;
+      text-indent: -0.36em;
+      padding-left: 0.36em;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto !important; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+    html[data-motion="off"] {
+      scroll-behavior: auto !important;
+    }
+    html[data-motion="off"] *,
+    html[data-motion="off"] *::before,
+    html[data-motion="off"] *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+
+    @media (max-width: 960px) {
+      .style-panel,
+      .style-panel.is-active {
+        flex: none;
+      }
+    }
+  </style>
+</head>
+<body class="font-sans bg-obsidian text-inkPrimary leading-relaxed font-normal">
+
+  <!-- NAVIGATION -->
+  <header class="sticky top-0 z-50 backdrop-blur-xl bg-obsidian/80 border-b border-slateBorder">
+    <div class="max-w-[1140px] mx-auto px-4 sm:px-6 h-[74px] flex items-center justify-between gap-2 sm:gap-4">
+      <a href="#" class="inline-flex items-center gap-2 text-inkPrimary font-semibold tracking-tight text-sm sm:text-base whitespace-nowrap shrink-0">
+        <span class="w-2.5 h-2.5 rounded-full bg-inkPrimary shrink-0" aria-hidden="true"></span>
+        <span>Joo Motion Lab</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7" aria-label="Primary">
+        <a href="#styles" class="text-sm font-medium text-inkSecondary hover:text-inkPrimary transition-colors whitespace-nowrap">Styles</a>
+        <a href="#premium" class="text-sm font-medium text-inkSecondary hover:text-inkPrimary transition-colors whitespace-nowrap">Premium</a>
+        <a href="#arabic" class="text-sm font-medium text-inkSecondary hover:text-inkPrimary transition-colors whitespace-nowrap">Arabic 2D</a>
+        <a href="#reels" class="text-sm font-medium text-inkSecondary hover:text-inkPrimary transition-colors whitespace-nowrap">Reels</a>
+        <a href="#estimate" class="text-sm font-medium text-inkSecondary hover:text-inkPrimary transition-colors whitespace-nowrap">Scope Builder</a>
+      </nav>
+
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <button
+          type="button"
+          id="motionToggle"
+          aria-pressed="true"
+          class="hidden sm:inline-flex px-3.5 py-2 rounded-full text-xs font-medium text-inkSecondary border border-slateBorder hover:text-inkPrimary hover:border-slateBorderStrong transition-colors whitespace-nowrap"
+        >
+          Motion: On
+        </button>
+
+        <a
+          href="#estimate"
+          class="px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-champagne hover:bg-champagneHover text-champagneInk shadow-gold transition-all hover:-translate-y-0.5 whitespace-nowrap"
+        >
+          Request a Quote
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- SECTION 1: HERO -->
+    <section class="relative min-h-[calc(100svh-74px)] flex flex-col justify-center pt-14 md:pt-20 pb-0 isolate">
+      <div class="hero-eased-glow absolute inset-0 -z-10 pointer-events-none" aria-hidden="true"></div>
+
+      <div class="max-w-[1140px] w-full mx-auto px-6">
+        <div class="max-w-[760px] mx-auto text-center">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slateSurface border border-slateBorder text-inkSecondary text-xs font-medium tracking-wide mb-6">
+            For Founders, Product Brands &amp; Creators · 2D &amp; 3D Studio · EN / AR
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl md:text-[4.25rem] leading-[1.06] tracking-[-0.03em] font-semibold text-inkPrimary mb-5">
+            Stop losing viewers in the <em class="font-serif italic font-normal tracking-[-0.01em]">first three seconds.</em>
+          </h1>
+
+          <p class="text-base sm:text-lg text-inkSecondary max-w-[600px] mx-auto mb-9">
+            Generic edits blend into the feed. We craft 2D explainers and 3D product commercials engineered to hold watch-time, command higher perceived value, and drive clicks.
+          </p>
+
+          <div class="flex flex-wrap items-center justify-center gap-3.5 mb-14">
+            <a
+              href="#estimate"
+              class="px-6 py-3.5 rounded-full text-sm font-semibold bg-champagne hover:bg-champagneHover text-champagneInk shadow-gold transition-all hover:-translate-y-0.5 whitespace-nowrap"
+            >
+              Find Your Best Video Style
+            </a>
+            <a
+              href="#styles"
+              class="px-6 py-3.5 rounded-full text-sm font-semibold bg-slateElevated text-inkPrimary border border-slateBorderStrong hover:border-inkSecondary transition-all hover:-translate-y-0.5 whitespace-nowrap"
+            >
+              Compare 2D vs. 3D
+            </a>
+          </div>
+        </div>
+
+        <!-- EDGE-BREAKING HERO SHOWREEL CARD -->
+        <div class="tilt-stage relative z-10 max-w-[960px] w-full mx-auto -mb-12 md:-mb-24">
+          <div id="heroTiltCard" class="tilt-card relative aspect-video rounded-3xl bg-slateSurface border border-slateBorderStrong shadow-depth overflow-hidden">
+            <video
+              id="heroVideo"
+              class="w-full h-full object-cover block"
+              controls
+              playsinline
+              preload="metadata"
+              poster="assets/poster-hero-showreel.jpg"
+            >
+              <source src="videos/hero-showreel.mp4" type="video/mp4" />
+            </video>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: VIDEO STYLES ACCORDION -->
+    <section id="styles" class="bg-slateSurface border-y border-slateBorder pt-28 md:pt-44 pb-24 md:pb-28">
+      <div class="max-w-[1140px] mx-auto px-6">
+        <div class="flex flex-wrap items-end justify-between gap-6 mb-11">
+          <h2 class="text-3xl md:text-[2.65rem] leading-[1.12] tracking-[-0.025em] font-semibold max-w-[560px]">
+            The right video style for the exact result you need.
+          </h2>
+          <p class="text-inkSecondary max-w-[400px] text-[0.98rem]">
+            Select any style to expand its preview and see which business goal it is built to win.
+          </p>
+        </div>
+
+        <div id="styleAccordion" class="flex flex-col lg:flex-row gap-4 lg:min-h-[500px]">
+          <!-- 01: 2D MOTION -->
+          <article class="style-panel is-active relative rounded-3xl bg-obsidian border border-slateBorder overflow-hidden flex flex-col justify-between p-6 md:p-7 cursor-pointer" data-status="available" tabindex="0">
+            <div class="flex items-center justify-between gap-3">
+              <span class="num text-xs font-semibold text-inkMuted whitespace-nowrap shrink-0">01 · CLARITY</span>
+              <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-slateElevated text-inkPrimary border border-slateBorderStrong whitespace-nowrap">
+                Available Now
+              </span>
+            </div>
+
+            <div class="relative w-full aspect-video my-5 rounded-2xl overflow-hidden border border-slateBorder bg-slateSurface">
+              <video
+                id="vid2d"
+                class="w-full h-full object-cover block"
+                controls
+                playsinline
+                preload="none"
+                poster="assets/poster-style-2d.jpg"
+              >
+                <source src="videos/style-2d.mp4" type="video/mp4" />
+              </video>
+            </div>
+
+            <div>
+              <h3 class="text-xl font-semibold tracking-tight mb-2">2D Motion Graphics</h3>
+              <p class="text-sm text-inkSecondary max-w-[460px] mb-4">
+                Turn complex offers into crisp stories viewers finish watching. Ideal for SaaS explainers, personal brands, and authority reels.
+              </p>
+              <div class="flex flex-wrap gap-2 opacity-90">
+                <span class="text-xs font-medium text-inkSecondary bg-slateElevated border border-slateBorder px-2.5 py-1 rounded-md whitespace-nowrap">Explain Offers</span>
+                <span class="text-xs font-medium text-inkSecondary bg-slateElevated border border-slateBorder px-2.5 py-1 rounded-md whitespace-nowrap">Hold Watch-Time</span>
+                <span class="text-xs font-medium text-inkSecondary bg-slateElevated border border-slateBorder px-2.5 py-1 rounded-md whitespace-nowrap">Authority Reels</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 02: 3D MOTION -->
+          <article class="style-panel relative rounded-3xl bg-obsidian border border-slateBorder overflow-hidden flex flex-col justify-between p-6 md:p-7 cursor-pointer" data-status="available" tabindex="0">
+            <div class="flex items-center justify-between gap-3">
+              <span class="num text-xs font-semibold text-inkMuted whitespace-nowrap shrink-0">02 · DESIRE</span>
+              <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-slateElevated text-inkPrimary border border-slateBorderStrong whitespace-nowrap">
+                Available Now
+              </span>
+            </div>
+
+            <div class="relative w-full aspect-video my-5 rounded-2xl overflow-hidden border border-slateBorder bg-slateSurface">
+              <video
+                id="vid3d"
+                class="w-full h-full object-cover block"
+                controls
+                playsinline
+                preload="none"
+                poster="assets/poster-style-3d.jpg"
+              >
+                <source src="videos/style-3d.mp4" type="video/mp4" />
+              </video>
+            </div>
+
+            <div>
+              <h3 class="text-xl font-semibold tracking-tight mb-2">3D Motion &amp; Commercials</h3>
+              <p class="text-sm text-inkSecondary max-w-[460px] mb-4">
+                Make your product look like a flagship launch before a single word is spoken. Built for hardware teardowns, paid ads, and luxury positioning.
+              </p>
+              <div class="flex flex-wrap gap-2 opacity-90">
+                <span class="text-xs font-medium text-inkSecondary bg-slateElevated border border-slateBorder px-2.5 py-1 rounded-md whitespace-nowrap">Paid Ad Creatives</span>
+                <span class="text-xs font-medium text-inkSecondary bg-slateElevated border border-slateBorder px-2.5 py-1 rounded-md whitespace-nowrap">Product Teardowns</span>
+                <span class="text-xs font-medium text-inkSecondary bg-slateElevated border border-slateBorder px-2.5 py-1 rounded-md whitespace-nowrap">Premium Status</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 03: TEAM MOTION (R&D) -->
+          <article class="style-panel relative rounded-3xl bg-obsidian border border-dashed border-slateBorderStrong overflow-hidden flex flex-col justify-between p-6 md:p-7 cursor-pointer" data-status="rd" tabindex="0">
+            <div class="flex items-center justify-between gap-3">
+              <span class="num text-xs font-semibold text-inkMuted whitespace-nowrap shrink-0">03 · R&amp;D</span>
+              <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-slateSurface text-inkSecondary border border-slateBorder whitespace-nowrap">
+                Under Development · R&amp;D
+              </span>
+            </div>
+
+            <div class="relative w-full aspect-video my-5 rounded-2xl overflow-hidden border border-slateBorder bg-slateSurface">
+              <video
+                id="vidTeam"
+                class="w-full h-full object-cover block"
+                controls
+                playsinline
+                preload="none"
+                poster="assets/poster-style-team-rd.jpg"
+              >
+                <source src="videos/style-team-rd.mp4" type="video/mp4" />
+              </video>
+            </div>
+
+            <div>
+              <h3 class="text-xl font-semibold tracking-tight mb-2">Team Motion Pipeline</h3>
+              <p class="text-sm text-inkSecondary max-w-[460px] mb-4">
+                Our internal multi-editor system currently in R&amp;D for high-volume recurring series. Not sold standard yet—early access for future partners.
+              </p>
+              <div class="flex flex-wrap gap-2 opacity-90">
+                <span class="text-xs font-medium text-inkSecondary bg-slateElevated border border-slateBorder px-2.5 py-1 rounded-md whitespace-nowrap">In Active R&amp;D</span>
+                <span class="text-xs font-medium text-inkSecondary bg-slateElevated border border-slateBorder px-2.5 py-1 rounded-md whitespace-nowrap">Early-Access Waitlist</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: PREMIUM MOTIONS (1 EN + 1 AR — SMOOTHEST SHOWCASE) -->
+    <section id="premium" class="py-24 md:py-28">
+      <div class="max-w-[1140px] mx-auto px-6">
+        <div class="flex flex-wrap items-end justify-between gap-6 mb-11">
+          <h2 class="text-3xl md:text-[2.65rem] leading-[1.12] tracking-[-0.025em] font-semibold max-w-[560px]">
+            Premium motions in English &amp; Arabic.
+          </h2>
+          <p class="text-inkSecondary max-w-[400px] text-[0.98rem]">
+            Signature obsidian &amp; champagne-gold explainers engineered for maximum smoothness, clarity, and executive polish.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <article class="bg-slateSurface border border-slateBorder rounded-3xl p-4 sm:p-5 flex flex-col gap-4">
+            <div class="relative aspect-video w-full rounded-2xl overflow-hidden bg-obsidian border border-slateBorder">
+              <video
+                id="premEn"
+                class="w-full h-full object-cover block"
+                controls
+                playsinline
+                preload="none"
+                poster="assets/poster-premium-en.jpg"
+              >
+                <source src="videos/premium-en.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <div class="flex items-center justify-between gap-3 px-1">
+              <div>
+                <h3 class="text-base font-semibold text-inkPrimary">Helicopter Physics Explainer</h3>
+                <p class="text-xs text-inkSecondary mt-0.5">Best for YouTube deep-dives, science channels &amp; flagship tech content.</p>
+              </div>
+              <span class="num text-xs font-medium text-inkSecondary bg-slateElevated border border-slateBorder px-2.5 py-1 rounded-md whitespace-nowrap">EN · 16:9</span>
+            </div>
+          </article>
+
+          <article class="bg-slateSurface border border-slateBorder rounded-3xl p-4 sm:p-5 flex flex-col gap-4">
+            <div class="relative aspect-video w-full rounded-2xl overflow-hidden bg-obsidian border border-slateBorder">
+              <video
+                id="premAr"
+                class="w-full h-full object-cover block"
+                controls
+                playsinline
+                preload="none"
+                poster="assets/poster-premium-ar.jpg"
+              >
+                <source src="videos/premium-ar.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <div class="flex items-center justify-between gap-3 px-1">
+              <div>
+                <h3 class="text-base font-semibold text-inkPrimary">Turbofan Jet Engine (Arabic RTL)</h3>
+                <p class="text-xs text-inkSecondary mt-0.5">Best for Gulf &amp; Egyptian brands, engineering media &amp; luxury Arabic explainers.</p>
+              </div>
+              <span class="num text-xs font-medium text-inkSecondary bg-slateElevated border border-slateBorder px-2.5 py-1 rounded-md whitespace-nowrap">AR · 16:9</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: LATEST ARABIC 2D MOTIONS -->
+    <section id="arabic" class="bg-slateSurface border-y border-slateBorder py-24 md:py-28">
+      <div class="max-w-[1140px] mx-auto px-6">
+        <div class="flex flex-wrap items-end justify-between gap-6 mb-11">
+          <h2 class="text-3xl md:text-[2.65rem] leading-[1.12] tracking-[-0.025em] font-semibold max-w-[560px]">
+            Latest Arabic 2D motion builds.
+          </h2>
+          <p class="text-inkSecondary max-w-[400px] text-[0.98rem]">
+            Fresh RTL motion prototypes across isometric architecture, editorial factory storytelling, and AI studio walkthroughs.
+            <span class="block text-xs text-inkMuted mt-1">Voiceover masters currently undergoing final polish.</span>
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <article class="bg-obsidian border border-slateBorder rounded-3xl p-4 flex flex-col gap-4">
+            <div class="relative aspect-video w-full rounded-2xl overflow-hidden bg-slateSurface border border-slateBorder">
+              <video
+                id="arIso"
+                class="w-full h-full object-cover block"
+                controls
+                playsinline
+                preload="none"
+                poster="assets/poster-ar-iso-ai.jpg"
+              >
+                <source src="videos/ar-iso-ai.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <div class="px-1">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <h3 class="text-sm sm:text-base font-semibold">Isometric AI Prompt</h3>
+                <span class="text-[11px] text-inkMuted whitespace-nowrap">AR · VO WIP</span>
+              </div>
+              <p class="text-xs text-inkSecondary">2.5D architectural explainer breaking down how prompts become structured results.</p>
+            </div>
+          </article>
+
+          <article class="bg-obsidian border border-slateBorder rounded-3xl p-4 flex flex-col gap-4">
+            <div class="relative aspect-video w-full rounded-2xl overflow-hidden bg-slateSurface border border-slateBorder">
+              <video
+                id="arAsm"
+                class="w-full h-full object-cover block"
+                controls
+                playsinline
+                preload="none"
+                poster="assets/poster-ar-assembly.jpg"
+              >
+                <source src="videos/ar-assembly.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <div class="px-1">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <h3 class="text-sm sm:text-base font-semibold">Payment Factory Flow</h3>
+                <span class="text-[11px] text-inkMuted whitespace-nowrap">AR · VO WIP</span>
+              </div>
+              <p class="text-xs text-inkSecondary">Editorial illustrated conveyor visualizing fintech security &amp; routing step by step.</p>
+            </div>
+          </article>
+
+          <article class="bg-obsidian border border-slateBorder rounded-3xl p-4 flex flex-col gap-4">
+            <div class="relative aspect-video w-full rounded-2xl overflow-hidden bg-slateSurface border border-slateBorder">
+              <video
+                id="arScr"
+                class="w-full h-full object-cover block"
+                controls
+                playsinline
+                preload="none"
+                poster="assets/poster-ar-screencast.jpg"
+              >
+                <source src="videos/ar-screencast.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <div class="px-1">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <h3 class="text-sm sm:text-base font-semibold">AI Studio Screencast</h3>
+                <span class="text-[11px] text-inkMuted whitespace-nowrap">AR · VO WIP</span>
+              </div>
+              <p class="text-xs text-inkSecondary">Clean light-mode SaaS &amp; product walkthrough designed for Arabic onboarding.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: VERTICAL REELS (9:16) -->
+    <section id="reels" class="py-24 md:py-28">
+      <div class="max-w-[1140px] mx-auto px-6">
+        <div class="flex flex-wrap items-end justify-between gap-6 mb-11">
+          <h2 class="text-3xl md:text-[2.65rem] leading-[1.12] tracking-[-0.025em] font-semibold max-w-[560px]">
+            Built for how people actually scroll.
+          </h2>
+          <p class="text-inkSecondary max-w-[400px] text-[0.98rem]">
+            Each vertical frame is matched to a specific marketing job—clarity, desire, or future scale.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <article class="bg-slateSurface border border-slateBorder rounded-3xl p-4 flex flex-col gap-4">
+            <div class="relative aspect-[9/16] max-h-[460px] w-full rounded-2xl overflow-hidden bg-obsidian border border-slateBorder">
+              <video
+                id="reel1"
+                class="w-full h-full object-cover block"
+                controls
+                playsinline
+                preload="none"
+                poster="assets/poster-reel-2d-01.jpg"
+              >
+                <source src="videos/reel-2d-01.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <div class="px-1">
+              <div class="flex items-center justify-between gap-3 mb-1">
+                <h3 class="text-base font-semibold">2D Offer Explainer</h3>
+                <span class="num text-xs text-inkSecondary whitespace-nowrap">Clarity · 00:24</span>
+              </div>
+              <p class="text-xs text-inkSecondary">Best for Landing Pages, SaaS Demos &amp; Authority Reels (Clarity → Leads).</p>
+            </div>
+          </article>
+
+          <article class="bg-slateSurface border border-slateBorder rounded-3xl p-4 flex flex-col gap-4">
+            <div class="relative aspect-[9/16] max-h-[460px] w-full rounded-2xl overflow-hidden bg-obsidian border border-slateBorder">
+              <video
+                id="reel2"
+                class="w-full h-full object-cover block"
+                controls
+                playsinline
+                preload="none"
+                poster="assets/poster-reel-3d-01.jpg"
+              >
+                <source src="videos/reel-3d-01.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <div class="px-1">
+              <div class="flex items-center justify-between gap-3 mb-1">
+                <h3 class="text-base font-semibold">3D Flagship Visual</h3>
+                <span class="num text-xs text-inkSecondary whitespace-nowrap">Desire · 00:21</span>
+              </div>
+              <p class="text-xs text-inkSecondary">Best for Meta/TikTok Paid Ads &amp; Launch Announcements (Thumb-Stop → Desire).</p>
+            </div>
+          </article>
+
+          <article class="bg-slateSurface border border-dashed border-slateBorderStrong rounded-3xl p-4 flex flex-col gap-4">
+            <div class="relative aspect-[9/16] max-h-[460px] w-full rounded-2xl overflow-hidden bg-obsidian border border-slateBorder">
+              <video
+                id="reel3"
+                class="w-full h-full object-cover block"
+                controls
+                playsinline
+                preload="none"
+                poster="assets/poster-reel-team-rd.jpg"
+              >
+                <source src="videos/reel-team-rd.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <div class="px-1">
+              <div class="flex items-center justify-between gap-3 mb-1">
+                <h3 class="text-base font-semibold">3D Flythrough (R&amp;D)</h3>
+                <span class="text-xs text-inkSecondary whitespace-nowrap">Under Development</span>
+              </div>
+              <p class="text-xs text-inkSecondary">Future Pipeline for High-Volume Weekly Content Partners (Under Development · Waitlist).</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: GOAL-BASED SCOPE & QUOTE BUILDER -->
+    <section id="estimate" class="bg-slateSurface border-y border-slateBorder py-24 md:py-28">
+      <div class="max-w-[1140px] mx-auto px-6">
+        <div class="flex flex-wrap items-end justify-between gap-6 mb-11">
+          <h2 class="text-3xl md:text-[2.65rem] leading-[1.12] tracking-[-0.025em] font-semibold max-w-[560px]">
+            Match your goal to the right video style.
+          </h2>
+          <p class="text-inkSecondary max-w-[400px] text-[0.98rem]">
+            Choose what you want the video to achieve—we automatically recommend the best pipeline and build your quote brief.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-7 bg-obsidian border border-slateBorder rounded-3xl p-6 sm:p-8 flex flex-col gap-7">
+            <div>
+              <label class="block text-sm font-semibold text-inkPrimary mb-3">1. What is your primary goal?</label>
+              <div class="flex flex-wrap gap-2.5" data-group="goal">
+                <button type="button" class="opt-btn px-4 py-2.5 rounded-xl text-sm font-medium bg-slateElevated text-inkPrimary border border-champagne transition-colors whitespace-nowrap" data-value="Explain an Offer Clearly" data-recommend="2D Motion Graphics">
+                  Explain an Offer Clearly
+                </button>
+                <button type="button" class="opt-btn px-4 py-2.5 rounded-xl text-sm font-medium bg-slateSurface text-inkSecondary border border-slateBorder hover:text-inkPrimary hover:border-slateBorderStrong transition-colors whitespace-nowrap" data-value="Stop the Scroll (Paid Ads)" data-recommend="3D Motion & Commercial">
+                  Stop the Scroll (Paid Ads)
+                </button>
+                <button type="button" class="opt-btn px-4 py-2.5 rounded-xl text-sm font-medium bg-slateSurface text-inkSecondary border border-slateBorder hover:text-inkPrimary hover:border-slateBorderStrong transition-colors whitespace-nowrap" data-value="Launch a Premium Product" data-recommend="2D + 3D Hybrid">
+                  Launch a Premium Product
+                </button>
+                <button type="button" class="opt-btn px-4 py-2.5 rounded-xl text-sm font-medium bg-slateSurface text-inkSecondary border border-slateBorder hover:text-inkPrimary hover:border-slateBorderStrong transition-colors whitespace-nowrap" data-value="Recurring Content Volume" data-recommend="Team Motion (R&D Early Access)">
+                  Recurring Volume (R&amp;D)
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-sm font-semibold text-inkPrimary mb-3">2. Recommended Video Style <span class="text-inkMuted font-normal">(auto-matched, editable)</span></label>
+              <div class="flex flex-wrap gap-2.5" data-group="style">
+                <button type="button" class="opt-btn px-4 py-2.5 rounded-xl text-sm font-medium bg-slateElevated text-inkPrimary border border-champagne transition-colors whitespace-nowrap" data-value="2D Motion Graphics">
+                  2D Motion
+                </button>
+                <button type="button" class="opt-btn px-4 py-2.5 rounded-xl text-sm font-medium bg-slateSurface text-inkSecondary border border-slateBorder hover:text-inkPrimary hover:border-slateBorderStrong transition-colors whitespace-nowrap" data-value="3D Motion & Commercial">
+                  3D Motion
+                </button>
+                <button type="button" class="opt-btn px-4 py-2.5 rounded-xl text-sm font-medium bg-slateSurface text-inkSecondary border border-slateBorder hover:text-inkPrimary hover:border-slateBorderStrong transition-colors whitespace-nowrap" data-value="2D + 3D Hybrid">
+                  2D + 3D Hybrid
+                </button>
+                <button type="button" class="opt-btn px-4 py-2.5 rounded-xl text-sm font-medium bg-slateSurface text-inkSecondary border border-slateBorder hover:text-inkPrimary hover:border-slateBorderStrong transition-colors whitespace-nowrap" data-value="Team Motion (R&D Early Access)">
+                  Team Motion (R&amp;D)
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-sm font-semibold text-inkPrimary mb-3">3. Video Length &amp; Format</label>
+              <div class="flex flex-wrap gap-2.5" data-group="length">
+                <button type="button" class="opt-btn px-4 py-2.5 rounded-xl text-sm font-medium bg-slateElevated text-inkPrimary border border-champagne transition-colors whitespace-nowrap" data-value="Short / Reel (15–60s)">
+                  Short / Reel (15–60s)
+                </button>
+                <button type="button" class="opt-btn px-4 py-2.5 rounded-xl text-sm font-medium bg-slateSurface text-inkSecondary border border-slateBorder hover:text-inkPrimary hover:border-slateBorderStrong transition-colors whitespace-nowrap" data-value="Explainer (1–3 min)">
+                  Explainer (1–3 min)
+                </button>
+                <button type="button" class="opt-btn px-4 py-2.5 rounded-xl text-sm font-medium bg-slateSurface text-inkSecondary border border-slateBorder hover:text-inkPrimary hover:border-slateBorderStrong transition-colors whitespace-nowrap" data-value="Long-Form (3–10+ min)">
+                  Long-Form (3–10+ min)
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-sm font-semibold text-inkPrimary mb-3">4. Audio Direction</label>
+              <div class="flex flex-wrap gap-2.5" data-group="audio">
+                <button type="button" class="opt-btn px-4 py-2.5 rounded-xl text-sm font-medium bg-slateElevated text-inkPrimary border border-champagne transition-colors whitespace-nowrap" data-value="Voiceover + Crisp SFX">
+                  Voiceover + Crisp SFX
+                </button>
+                <button type="button" class="opt-btn px-4 py-2.5 rounded-xl text-sm font-medium bg-slateSurface text-inkSecondary border border-slateBorder hover:text-inkPrimary hover:border-slateBorderStrong transition-colors whitespace-nowrap" data-value="SFX & Visual Storytelling Only">
+                  SFX Only (No Music)
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="lg:col-span-5 bg-obsidian border border-slateBorderStrong rounded-3xl p-6 sm:p-8 shadow-depth flex flex-col gap-5" aria-live="polite">
+            <div class="flex justify-between items-baseline gap-3 pb-3.5 border-b border-slateBorder text-sm">
+              <span class="text-inkSecondary">Primary Goal</span>
+              <strong id="outGoal" class="text-inkPrimary text-right font-semibold">Explain an Offer Clearly</strong>
+            </div>
+
+            <div class="flex justify-between items-baseline gap-3 pb-3.5 border-b border-slateBorder text-sm">
+              <span class="text-inkSecondary">Matched Pipeline</span>
+              <strong id="outStyle" class="text-inkPrimary text-right font-semibold">2D Motion Graphics</strong>
+            </div>
+
+            <div class="rounded-2xl bg-slateSurface border border-slateBorder p-3.5">
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-inkMuted mb-1">Why This Style Fits</div>
+              <p id="outWhy" class="text-xs sm:text-sm text-inkPrimary leading-relaxed">
+                2D motion strips away visual noise and turns complex services into sharp beats viewers watch until the CTA.
+              </p>
+            </div>
+
+            <div class="flex justify-between items-baseline gap-3 pb-3.5 border-b border-slateBorder text-sm">
+              <span class="text-inkSecondary">Target Format</span>
+              <strong id="outLength" class="text-inkPrimary text-right font-semibold">Short / Reel (15–60s)</strong>
+            </div>
+
+            <div class="flex justify-between items-baseline gap-3 pb-3.5 border-b border-slateBorder text-sm">
+              <span class="text-inkSecondary">Audio Setup</span>
+              <strong id="outAudio" class="text-inkPrimary text-right font-semibold">Voiceover + Crisp SFX</strong>
+            </div>
+
+            <div class="flex justify-between items-baseline gap-3 pb-3.5 border-b border-slateBorder text-sm">
+              <span class="text-inkSecondary">Estimated Turnaround</span>
+              <strong id="outTurnaround" class="num text-inkPrimary text-right font-semibold">3–4 Business Days</strong>
+            </div>
+
+            <p id="outNote" class="text-xs sm:text-sm text-inkSecondary">
+              Pricing is tailored to script complexity, asset count, and market—send this brief for an exact custom quote.
+            </p>
+
+            <div class="flex flex-col gap-2.5 mt-1">
+              <a
+                href="#"
+                id="whatsappBtn"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full py-3.5 px-5 rounded-full text-center text-sm font-semibold bg-champagne hover:bg-champagneHover text-champagneInk shadow-gold transition-all hover:-translate-y-0.5 whitespace-nowrap"
+              >
+                Send Brief on WhatsApp
+              </a>
+              <button
+                type="button"
+                id="copyBriefBtn"
+                class="w-full py-3.5 px-5 rounded-full text-center text-sm font-semibold bg-slateElevated text-inkPrimary border border-slateBorderStrong hover:border-inkSecondary transition-colors whitespace-nowrap"
+              >
+                Copy Project Brief
+              </button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="pt-16 pb-12">
+    <div class="max-w-[1140px] mx-auto px-6">
+      <blockquote class="hanging-quote font-serif text-2xl sm:text-3xl md:text-4xl leading-snug text-inkPrimary max-w-[680px] mb-10">
+        “Every frame should earn the next second of attention—no filler, no noise, just motion with a job.”
+      </blockquote>
+      <div class="flex flex-wrap items-center justify-between gap-4 pt-7 border-t border-slateBorder text-xs sm:text-sm text-inkSecondary">
+        <span>© <span class="num" id="year">2026</span> Joo Motion Lab · 2D &amp; 3D Video Studio (EN / AR)</span>
+        <a href="https://wa.me/201200491683" target="_blank" rel="noopener noreferrer" class="hover:text-inkPrimary transition-colors whitespace-nowrap">Direct WhatsApp Inquiry →</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const CONFIG = {
+      whatsappNumber: "201200491683" // Egypt +20 01200491683
+    };
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // 1. Motion Off Switch (OS preference + manual toggle)
+    const htmlEl = document.documentElement;
+    const motionBtn = document.getElementById("motionToggle");
+    const tiltCard = document.getElementById("heroTiltCard");
+
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced) {
+      htmlEl.setAttribute("data-motion", "off");
+      motionBtn.textContent = "Motion: Off";
+      motionBtn.setAttribute("aria-pressed", "false");
+    }
+
+    motionBtn.addEventListener("click", () => {
+      const isOn = htmlEl.getAttribute("data-motion") !== "off";
+      htmlEl.setAttribute("data-motion", isOn ? "off" : "on");
+      motionBtn.textContent = isOn ? "Motion: Off" : "Motion: On";
+      motionBtn.setAttribute("aria-pressed", String(!isOn));
+      if (isOn) tiltCard.style.transform = "";
+    });
+
+    // 2. Subtle 3D tilt on Hero Showreel only
+    tiltCard.addEventListener("pointermove", (e) => {
+      if (htmlEl.getAttribute("data-motion") === "off") return;
+      const rect = tiltCard.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      tiltCard.style.transform = `rotateX(${(-y * 5).toFixed(2)}deg) rotateY(${(x * 5).toFixed(2)}deg)`;
+    });
+    tiltCard.addEventListener("pointerleave", () => {
+      tiltCard.style.transform = "";
+    });
+
+    // 3. Interactive Style Accordion
+    const panels = document.querySelectorAll(".style-panel");
+    panels.forEach((panel) => {
+      const activate = () => {
+        panels.forEach((p) => p.classList.remove("is-active"));
+        panel.classList.add("is-active");
+      };
+      panel.addEventListener("click", activate);
+      panel.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          activate();
+        }
+      });
+    });
+
+    // 4. Smart video hygiene: single active playback + auto-pause when scrolled off-screen
+    const allVideos = Array.from(document.querySelectorAll("video"));
+    allVideos.forEach((v) => {
+      v.addEventListener("play", () => {
+        allVideos.forEach((other) => {
+          if (other !== v && !other.paused) other.pause();
+        });
+      });
+    });
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting && !entry.target.paused) {
+            entry.target.pause();
+          }
+        });
+      }, { threshold: 0.15 });
+      allVideos.forEach((v) => io.observe(v));
+    }
+
+    // 5. Goal-Based Scope & Quote Builder
+    const state = {
+      goal: "Explain an Offer Clearly",
+      style: "2D Motion Graphics",
+      length: "Short / Reel (15–60s)",
+      audio: "Voiceover + Crisp SFX"
+    };
+
+    const styleReasons = {
+      "2D Motion Graphics": "2D motion strips away visual noise and turns complex services into sharp beats viewers watch until the CTA.",
+      "3D Motion & Commercial": "3D lighting and camera sweeps stop paid-ad scrolling and signal flagship product quality on sight.",
+      "2D + 3D Hybrid": "A 2D + 3D hybrid pairs flagship product visuals with crisp, conversion-focused storytelling.",
+      "Team Motion (R&D Early Access)": "Team Motion is our internal multi-editor pipeline in active R&D—built for future recurring content partners."
+    };
+
+    const outGoal = document.getElementById("outGoal");
+    const outStyle = document.getElementById("outStyle");
+    const outWhy = document.getElementById("outWhy");
+    const outLength = document.getElementById("outLength");
+    const outAudio = document.getElementById("outAudio");
+    const outTurnaround = document.getElementById("outTurnaround");
+    const outNote = document.getElementById("outNote");
+    const whatsappBtn = document.getElementById("whatsappBtn");
+    const copyBriefBtn = document.getElementById("copyBriefBtn");
+
+    function updateSummary() {
+      outGoal.textContent = state.goal;
+      outStyle.textContent = state.style;
+      outWhy.textContent = styleReasons[state.style] || styleReasons["2D Motion Graphics"];
+      outLength.textContent = state.length;
+      outAudio.textContent = state.audio;
+
+      const isRD = state.style.includes("R&D");
+      if (isRD) {
+        outTurnaround.textContent = "Early Access Waitlist";
+        outNote.textContent = "Team Motion is currently in internal R&D. Send this brief to join the early-access partner list.";
+        whatsappBtn.textContent = "Join R&D Early Access";
+      } else {
+        let days = "3–4 Business Days";
+        if (state.style.includes("3D") && state.length.includes("Long")) days = "10–14 Business Days";
+        else if (state.style.includes("3D") || state.length.includes("Explainer")) days = "5–7 Business Days";
+        else if (state.length.includes("Long")) days = "7–10 Business Days";
+
+        outTurnaround.textContent = days;
+        outNote.textContent = "Pricing is tailored to script complexity and deliverables—send this brief for an exact custom quote.";
+        whatsappBtn.textContent = "Send Brief on WhatsApp";
+      }
+
+      const briefText = `Hi! I'd like a quote for a video project:\n• Primary Goal: ${state.goal}\n• Style: ${state.style}\n• Format/Length: ${state.length}\n• Audio: ${state.audio}\n• Target Turnaround: ${outTurnaround.textContent}`;
+      whatsappBtn.href = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(briefText)}`;
+      copyBriefBtn.dataset.brief = briefText;
+    }
+
+    const activeClasses = ["bg-slateElevated", "text-inkPrimary", "border-champagne"];
+    const inactiveClasses = ["bg-slateSurface", "text-inkSecondary", "border-slateBorder"];
+
+    function setGroupSelection(groupName, value) {
+      const row = document.querySelector(`[data-group="${groupName}"]`);
+      if (!row) return;
+      row.querySelectorAll(".opt-btn").forEach((b) => {
+        const isMatch = b.dataset.value === value;
+        b.classList.remove(...(isMatch ? inactiveClasses : activeClasses));
+        b.classList.add(...(isMatch ? activeClasses : inactiveClasses));
+      });
+      state[groupName] = value;
+    }
+
+    document.querySelectorAll("[data-group]").forEach((row) => {
+      const group = row.dataset.group;
+      row.querySelectorAll(".opt-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          setGroupSelection(group, btn.dataset.value);
+          if (group === "goal" && btn.dataset.recommend) {
+            setGroupSelection("style", btn.dataset.recommend);
+          }
+          updateSummary();
+        });
+      });
+    });
+
+    // 6. Smart URL Pre-Selection for Ad Campaigns (?goal=ads|explainer|launch|rd)
+    const params = new URLSearchParams(window.location.search);
+    const goalMap = {
+      explainer: ["Explain an Offer Clearly", "2D Motion Graphics"],
+      ads: ["Stop the Scroll (Paid Ads)", "3D Motion & Commercial"],
+      launch: ["Launch a Premium Product", "2D + 3D Hybrid"],
+      rd: ["Recurring Content Volume", "Team Motion (R&D Early Access)"]
+    };
+    const presetKey = (params.get("goal") || "").toLowerCase();
+    if (goalMap[presetKey]) {
+      setGroupSelection("goal", goalMap[presetKey][0]);
+      setGroupSelection("style", goalMap[presetKey][1]);
+      if (window.location.hash === "#estimate") {
+        setTimeout(() => {
+          document.getElementById("estimate")?.scrollIntoView({ behavior: "smooth" });
+        }, 120);
+      }
+    }
+
+    // 7. Clipboard Copy (modern API + fallback)
+    copyBriefBtn.addEventListener("click", async () => {
+      const text = copyBriefBtn.dataset.brief || "";
+      let ok = false;
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(text);
+          ok = true;
+        } catch {}
+      }
+      if (!ok) {
+        try {
+          const temp = document.createElement("textarea");
+          temp.value = text;
+          temp.setAttribute("readonly", "");
+          temp.style.position = "absolute";
+          temp.style.left = "-9999px";
+          document.body.appendChild(temp);
+          temp.select();
+          ok = document.execCommand("copy");
+          document.body.removeChild(temp);
+        } catch {}
+      }
+      copyBriefBtn.textContent = ok ? "Brief Copied" : "Copy Unavailable";
+      setTimeout(() => {
+        copyBriefBtn.textContent = "Copy Project Brief";
+      }, 2000);
+    });
+
+    updateSummary();
+  </script>
+</body>
+</html>
