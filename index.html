@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Joo Motion Lab — 2D &amp; 3D Motion Video Studio</title>
   <meta name="description" content="Luxury 2D motion graphics, 3D product visuals, and bilingual EN/AR commercial videos engineered to hold attention and convert." />
+  <meta name="copyright" content="© 2026 Joo Motion Lab. All Rights Reserved." />
+  <meta name="author" content="Joo Motion Lab" />
+  <meta name="robots" content="index, follow, noai, noimageai" />
 
   <!-- Open Graph / Social Preview Meta Tags -->
   <meta property="og:title" content="Joo Motion Lab — 2D &amp; 3D Motion Video Studio" />
@@ -137,6 +140,32 @@
         flex: none;
       }
     }
+
+    /* Media copy/download deterrents (scoped strictly to video elements) */
+    video {
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+      -webkit-user-drag: none;
+    }
+    .joo-wm {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 15;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-select: none;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: rgba(244, 245, 248, 0.72);
+      background: rgba(9, 11, 16, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 3px 8px;
+      border-radius: 9999px;
+      backdrop-filter: blur(4px);
+    }
   </style>
 </head>
 <body class="font-sans bg-obsidian text-inkPrimary leading-relaxed font-normal">
@@ -223,6 +252,11 @@
               muted
               loop
               controls
+                controlsList="nodownload noplaybackrate"
+                disablePictureInPicture
+                disableRemotePlayback
+                draggable="false"
+                oncontextmenu="return false;"
               playsinline
               preload="auto"
               poster="assets/poster-hero-showreel.jpg"
@@ -275,6 +309,11 @@
                 id="vid2d"
                 class="w-full h-full object-cover block"
                 controls
+                controlsList="nodownload noplaybackrate"
+                disablePictureInPicture
+                disableRemotePlayback
+                draggable="false"
+                oncontextmenu="return false;"
                 playsinline
                 preload="none"
                 poster="assets/poster-style-2d.jpg"
@@ -310,6 +349,11 @@
                 id="vid3d"
                 class="w-full h-full object-cover block"
                 controls
+                controlsList="nodownload noplaybackrate"
+                disablePictureInPicture
+                disableRemotePlayback
+                draggable="false"
+                oncontextmenu="return false;"
                 playsinline
                 preload="none"
                 poster="assets/poster-style-3d.jpg"
@@ -345,6 +389,11 @@
                 id="vidTeam"
                 class="w-full h-full object-cover block"
                 controls
+                controlsList="nodownload noplaybackrate"
+                disablePictureInPicture
+                disableRemotePlayback
+                draggable="false"
+                oncontextmenu="return false;"
                 playsinline
                 preload="none"
                 poster="assets/poster-style-team-rd.jpg"
@@ -387,6 +436,11 @@
                 id="premEn"
                 class="w-full h-full object-cover block"
                 controls
+                controlsList="nodownload noplaybackrate"
+                disablePictureInPicture
+                disableRemotePlayback
+                draggable="false"
+                oncontextmenu="return false;"
                 playsinline
                 preload="none"
                 poster="assets/poster-premium-en.jpg"
@@ -409,6 +463,11 @@
                 id="premAr"
                 class="w-full h-full object-cover block"
                 controls
+                controlsList="nodownload noplaybackrate"
+                disablePictureInPicture
+                disableRemotePlayback
+                draggable="false"
+                oncontextmenu="return false;"
                 playsinline
                 preload="none"
                 poster="assets/poster-premium-ar.jpg"
@@ -448,6 +507,11 @@
                 id="arIso"
                 class="w-full h-full object-cover block"
                 controls
+                controlsList="nodownload noplaybackrate"
+                disablePictureInPicture
+                disableRemotePlayback
+                draggable="false"
+                oncontextmenu="return false;"
                 playsinline
                 preload="none"
                 poster="assets/poster-ar-iso-ai.jpg?v=3"
@@ -470,6 +534,11 @@
                 id="arAsm"
                 class="w-full h-full object-cover block"
                 controls
+                controlsList="nodownload noplaybackrate"
+                disablePictureInPicture
+                disableRemotePlayback
+                draggable="false"
+                oncontextmenu="return false;"
                 playsinline
                 preload="none"
                 poster="assets/poster-ar-assembly.jpg?v=3"
@@ -492,6 +561,11 @@
                 id="arScr"
                 class="w-full h-full object-cover block"
                 controls
+                controlsList="nodownload noplaybackrate"
+                disablePictureInPicture
+                disableRemotePlayback
+                draggable="false"
+                oncontextmenu="return false;"
                 playsinline
                 preload="none"
                 poster="assets/poster-ar-screencast.jpg?v=3"
@@ -530,6 +604,11 @@
                 id="storyShade"
                 class="w-full h-full object-cover block"
                 controls
+                controlsList="nodownload noplaybackrate"
+                disablePictureInPicture
+                disableRemotePlayback
+                draggable="false"
+                oncontextmenu="return false;"
                 playsinline
                 preload="none"
                 poster="assets/poster-story-shade.jpg"
@@ -552,6 +631,11 @@
                 id="storyEmber"
                 class="w-full h-full object-cover block"
                 controls
+                controlsList="nodownload noplaybackrate"
+                disablePictureInPicture
+                disableRemotePlayback
+                draggable="false"
+                oncontextmenu="return false;"
                 playsinline
                 preload="none"
                 poster="assets/poster-story-ember.jpg"
@@ -590,6 +674,11 @@
                 id="reel1"
                 class="w-full h-full object-cover block"
                 controls
+                controlsList="nodownload noplaybackrate"
+                disablePictureInPicture
+                disableRemotePlayback
+                draggable="false"
+                oncontextmenu="return false;"
                 playsinline
                 preload="none"
                 poster="assets/poster-reel-2d-01.jpg"
@@ -612,6 +701,11 @@
                 id="reel2"
                 class="w-full h-full object-cover block"
                 controls
+                controlsList="nodownload noplaybackrate"
+                disablePictureInPicture
+                disableRemotePlayback
+                draggable="false"
+                oncontextmenu="return false;"
                 playsinline
                 preload="none"
                 poster="assets/poster-reel-3d-01.jpg"
@@ -634,6 +728,11 @@
                 id="reel3"
                 class="w-full h-full object-cover block"
                 controls
+                controlsList="nodownload noplaybackrate"
+                disablePictureInPicture
+                disableRemotePlayback
+                draggable="false"
+                oncontextmenu="return false;"
                 playsinline
                 preload="none"
                 poster="assets/poster-reel-team-rd.jpg"
@@ -798,12 +897,73 @@
       <blockquote class="hanging-quote font-serif text-2xl sm:text-3xl md:text-4xl leading-snug text-inkPrimary max-w-[680px] mb-10">
         “Every frame should earn the next second of attention—no filler, no noise, just motion with a job.”
       </blockquote>
-      <div class="flex flex-wrap items-center justify-between gap-4 pt-7 border-t border-slateBorder text-xs sm:text-sm text-inkSecondary">
-        <span>© <span class="num" id="year">2026</span> Joo Motion Lab · 2D &amp; 3D Video Studio (EN / AR)</span>
-        <a href="https://wa.me/201200491683" target="_blank" rel="noopener noreferrer" class="hover:text-inkPrimary transition-colors whitespace-nowrap">Direct WhatsApp Inquiry →</a>
+      <div class="pt-7 border-t border-slateBorder space-y-4">
+        <p class="text-xs text-inkMuted max-w-[780px] leading-relaxed">
+          All videos, animations, visual artwork, scripts, voiceovers, and sound design displayed on this site are the exclusive intellectual property of <strong class="text-inkSecondary font-medium">Joo Motion Lab</strong>, protected under international copyright law (Berne Convention) and <strong class="text-inkSecondary font-medium">Egyptian Intellectual Property Law No. 82 of 2002</strong>. Unauthorized downloading, copying, screen-recording for reuse, redistribution, AI training/cloning, or commercial exploitation without prior written license is strictly prohibited.
+        </p>
+        <div class="flex flex-wrap items-center justify-between gap-4 text-xs sm:text-sm text-inkSecondary">
+          <span>© <span class="num" id="year">2026</span> Joo Motion Lab. All Rights Reserved · 2D &amp; 3D Video Studio (EN / AR)</span>
+          <div class="flex flex-wrap items-center gap-5">
+            <button type="button" id="openLegalBtn" class="hover:text-inkPrimary transition-colors underline underline-offset-4 decoration-slateBorderStrong whitespace-nowrap cursor-pointer">
+              Terms &amp; Copyright
+            </button>
+            <a href="https://wa.me/201200491683" target="_blank" rel="noopener noreferrer" class="hover:text-inkPrimary transition-colors whitespace-nowrap">Direct WhatsApp Inquiry →</a>
+          </div>
+        </div>
       </div>
     </div>
   </footer>
+
+  <!-- COPYRIGHT & TERMS MODAL -->
+  <div id="legalModal" class="hidden fixed inset-0 z-[100] items-center justify-center p-4 bg-obsidian/80 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="legalModalTitle">
+    <div class="relative w-full max-w-[640px] max-h-[85vh] overflow-y-auto rounded-3xl bg-slateSurface border border-slateBorderStrong shadow-depth p-6 sm:p-8 text-sm text-inkSecondary leading-relaxed">
+      <div class="flex items-start justify-between gap-4 mb-5">
+        <div>
+          <p class="num text-[11px] font-semibold text-champagne uppercase tracking-wider mb-1">Intellectual Property Notice</p>
+          <h2 id="legalModalTitle" class="text-xl sm:text-2xl font-semibold text-inkPrimary tracking-tight">Copyright, Terms &amp; Content Protection</h2>
+        </div>
+        <button type="button" id="closeLegalBtn" aria-label="Close legal notice" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-slateElevated text-inkPrimary border border-slateBorder hover:border-inkSecondary transition-colors whitespace-nowrap cursor-pointer">
+          Close
+        </button>
+      </div>
+
+      <div class="space-y-4">
+        <section>
+          <h3 class="text-inkPrimary font-semibold mb-1">1. Ownership &amp; Copyright</h3>
+          <p>© 2026 <strong class="text-inkPrimary">Joo Motion Lab</strong>. All rights reserved. Every video reel, 2D/3D animation, visual design, script, narration, sound-design cue, layout, and brand mark on this website is exclusively owned by Joo Motion Lab (or licensed exclusively for portfolio display).</p>
+        </section>
+
+        <section>
+          <h3 class="text-inkPrimary font-semibold mb-1">2. Applicable Laws &amp; Treaties</h3>
+          <p>These works are protected under <strong class="text-inkPrimary">Egyptian Law No. 82 of 2002 on the Protection of Intellectual Property Rights</strong>, the <strong class="text-inkPrimary">Berne Convention for the Protection of Literary and Artistic Works</strong>, WIPO Copyright Treaties, and equivalent international copyright statutes (including statutory takedown provisions such as the U.S. DMCA).</p>
+        </section>
+
+        <section>
+          <h3 class="text-inkPrimary font-semibold mb-1">3. Permitted Use</h3>
+          <p>You may stream and view this portfolio directly in your browser solely to evaluate Joo Motion Lab’s services or share a direct link to this webpage.</p>
+        </section>
+
+        <section>
+          <h3 class="text-inkPrimary font-semibold mb-1">4. Strictly Prohibited Actions</h3>
+          <ul class="list-disc pl-5 space-y-1">
+            <li>Downloading, ripping, caching for reuse, or extracting video/audio files from this site.</li>
+            <li>Screen-recording, cropping, removing watermarks, or re-uploading any clip to social media, ads, client decks, or another portfolio.</li>
+            <li>Using any visual, script, or voice asset to train AI models or clone voices/styles without written consent.</li>
+            <li>Reselling, sublicensing, or presenting Joo Motion Lab’s work as your own.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h3 class="text-inkPrimary font-semibold mb-1">5. Licensing, Enforcement &amp; Takedowns</h3>
+          <p>Unauthorized use may result in formal DMCA/platform copyright takedown notices, account strikes, and legal claims for damages and injunctive relief. For written commercial licensing or permission inquiries, contact Joo Motion Lab directly on WhatsApp (<a href="https://wa.me/201200491683" target="_blank" rel="noopener noreferrer" class="text-champagne hover:underline">+20 120 049 1683</a>).</p>
+        </section>
+
+        <p class="pt-3 border-t border-slateBorder text-[11px] text-inkMuted">
+          Last updated: December 2026. This notice reserves all rights and does not constitute formal legal advice.
+        </p>
+      </div>
+    </div>
+  </div>
 
   <script>
     const CONFIG = {
@@ -892,7 +1052,23 @@
     }
 
     const allVideos = Array.from(document.querySelectorAll("video"));
+    // Hardening: block download button, PiP, Remote Playback, right-click save, drag, and add subtle corner © mark
     allVideos.forEach((v) => {
+      v.setAttribute("controlsList", "nodownload noplaybackrate");
+      v.setAttribute("disablePictureInPicture", "");
+      v.setAttribute("disableRemotePlayback", "");
+      v.setAttribute("draggable", "false");
+      v.addEventListener("contextmenu", (e) => e.preventDefault());
+      v.addEventListener("dragstart", (e) => e.preventDefault());
+      const wrap = v.parentElement;
+      if (wrap && !wrap.querySelector(".joo-wm")) {
+        wrap.addEventListener("contextmenu", (e) => e.preventDefault());
+        const wm = document.createElement("span");
+        wm.className = "joo-wm";
+        wm.setAttribute("aria-hidden", "true");
+        wm.textContent = "© Joo Motion Lab";
+        wrap.appendChild(wm);
+      }
       v.addEventListener("play", () => {
         allVideos.forEach((other) => {
           if (other !== v && !other.paused) {
@@ -901,6 +1077,31 @@
           }
         });
       });
+    });
+
+    // Copyright & Terms modal controls
+    const legalModal = document.getElementById("legalModal");
+    const openLegalBtn = document.getElementById("openLegalBtn");
+    const closeLegalBtn = document.getElementById("closeLegalBtn");
+    const openLegal = () => {
+      if (!legalModal) return;
+      legalModal.classList.remove("hidden");
+      legalModal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+    };
+    const closeLegal = () => {
+      if (!legalModal) return;
+      legalModal.classList.add("hidden");
+      legalModal.classList.remove("flex");
+      document.body.style.overflow = "";
+    };
+    openLegalBtn?.addEventListener("click", openLegal);
+    closeLegalBtn?.addEventListener("click", closeLegal);
+    legalModal?.addEventListener("click", (e) => {
+      if (e.target === legalModal) closeLegal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && legalModal && !legalModal.classList.contains("hidden")) closeLegal();
     });
     if ("IntersectionObserver" in window) {
       const io = new IntersectionObserver((entries) => {
